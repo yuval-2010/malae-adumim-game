@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Monopol Adumim v3</title>
+  <link rel="stylesheet" href="/styles.css"/>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">Monopol Adumim <span class="emoji">🧱</span></div>
+      <div class="roomControls">
+        <input id="name" placeholder="השם שלך"/>
+        <button id="createRoom">צור חדר פרטי</button>
+        <button id="join">הצטרף</button>
+        <button id="start">התחל משחק</button>
+        <span class="roomhint">קוד חדר: <b id="rid">—</b></span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="board">
+        <div id="grid" class="grid"></div>
+      </section>
+      <aside class="side">
+        <div class="panel turn">
+          <div>תור: <span id="turnName">—</span> <span id="dice" class="dice">🎲 —</span></div>
+          <div class="actions">
+            <button id="roll">🎲 גלגול</button>
+            <button id="buy">🏠 קנה</button>
+            <button id="end">⏭️ סיום תור</button>
+          </div>
+          <div id="share" class="share"></div>
+        </div>
+        <div class="panel players" id="players"></div>
+        <div class="panel chat">
+          <div id="log" class="log"></div>
+          <div class="chatRow">
+            <input id="msg" placeholder="הודעה..."/>
+            <button id="send">שלח</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="foot">v3 • חדר פרטי בלחיצה • לוח מעגלי • Dice מוצגים • אונליין</footer>
+  </div>
+
+  <script src="/client.js"></script>
+</body>
+</html>
